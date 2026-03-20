@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Core Palette */
+  --ink: #0D1B2A;
+  --ink-muted: #2C3E50;
+  --ink-light: #4A5568;
+  --canvas: #F7F6F2;
+  --canvas-warm: #EFEDE6;
+  --canvas-cool: #EEF2F7;
+  --surface: #FFFFFF;
+  --surface-raised: #FDFCFA;
+
+  /* Accent System */
+  --accent-blue: #1A4B8C;
+  --accent-blue-light: #2563C4;
+  --accent-blue-pale: #E8EFFA;
+  --accent-saffron: #E8813A;
+  --accent-saffron-pale: #FDF0E6;
+  --accent-green: #2A7A4B;
+  --accent-green-pale: #E6F4EC;
+  --accent-red: #C0392B;
+  --accent-red-pale: #FDECEA;
+  --accent-amber: #D97706;
+  --accent-amber-pale: #FEF3C7;
+
+  /* Semantic */
+  --status-open: #E8813A;
+  --status-progress: #2563C4;
+  --status-resolved: #2A7A4B;
+  --status-escalated: #C0392B;
+  --status-pending: #D97706;
+
+  /* Typography */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(13,27,42,0.06), 0 1px 2px rgba(13,27,42,0.04);
+  --shadow-sm: 0 2px 8px rgba(13,27,42,0.08), 0 1px 3px rgba(13,27,42,0.06);
+  --shadow-md: 0 4px 16px rgba(13,27,42,0.10), 0 2px 6px rgba(13,27,42,0.06);
+  --shadow-lg: 0 8px 32px rgba(13,27,42,0.12), 0 4px 12px rgba(13,27,42,0.08);
+  --shadow-xl: 0 16px 48px rgba(13,27,42,0.16), 0 8px 20px rgba(13,27,42,0.10);
+
+  /* Border */
+  --border: 1px solid rgba(13,27,42,0.08);
+  --border-strong: 1px solid rgba(13,27,42,0.16);
+
+  /* Transitions */
+  --t-fast: 120ms ease;
+  --t-base: 200ms ease;
+  --t-slow: 350ms ease;
+  --t-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--canvas);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(13,27,42,0.15); border-radius: var(--r-full); }
+::-webkit-scrollbar-thumb:hover { background: rgba(13,27,42,0.25); }
+
+/* Utilities */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}
+
+.text-mono { font-family: var(--font-mono); }
+.text-display { font-family: var(--font-display); }
+
+/* Status badge colors */
+.status-open { color: var(--status-open); background: var(--accent-saffron-pale); }
+.status-progress { color: var(--status-progress); background: var(--accent-blue-pale); }
+.status-resolved { color: var(--status-resolved); background: var(--accent-green-pale); }
+.status-escalated { color: var(--status-escalated); background: var(--accent-red-pale); }
+.status-pending { color: var(--status-pending); background: var(--accent-amber-pale); }
+
+/* Leaflet fixes */
+.leaflet-container {
+  background: var(--canvas-cool) !important;
+  font-family: var(--font-body) !important;
+  border-radius: var(--r-lg);
+}
